@@ -1,0 +1,76 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T21:48:43.993Z",
+  "summary": "Implemented a two-route frontend (\"/\" birthday greeting and \"/poll\" poll) with a rose/tulips-themed layout, wish letter content module, song section with outbound YouTube link + lyrics, and poll outcomes with client-side animations and reset. However, the diff summary does not show the required generated image assets under `frontend/public/assets/generated/`, and the provided birthday letter content appears potentially truncated/incomplete.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Render the provided wish letter exactly as supplied (including stylized Unicode characters), preserving line breaks/paragraph flow.",
+      "reason": "The birthday letter content in `frontend/src/content/birthdayLetter.ts` appears to end mid-thought (\"...special as\"), suggesting it may not match the full provided letter exactly. Without the complete provided source text, this cannot be confirmed as exact.",
+      "evidence": [
+        "frontend/src/content/birthdayLetter.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Add the newly generated floral images as static assets under `frontend/public/assets/generated/` and use them in the UI (no backend fetch).",
+      "reason": "UI references the expected asset paths (e.g., `/assets/generated/tulips-hero...png`), but the diff summary does not show any added files under `frontend/public/assets/generated/` (the one omitted added file is unspecified). Therefore, the requirement to add the generated images as static assets is not verifiable from the provided diff summary.",
+      "evidence": [
+        "frontend/src/components/FloralLayout.tsx",
+        "frontend/src/pages/BirthdayGreetingPage.tsx",
+        "frontend/src/pages/PollPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Caffeine.ai attribution footer with UTM/referral link.",
+      "reason": "Not requested in the BuildRequest; adds external branding/attribution and outbound link beyond the YouTube song link.",
+      "evidence": [
+        "frontend/src/components/FloralLayout.tsx"
+      ]
+    },
+    {
+      "description": "Backend canister stub (`actor {}`) added despite app being specified as frontend-only for poll/no persistence (non-goals include saving results to backend).",
+      "reason": "Not requested by any requirement; BuildRequest focuses on a public-facing frontend experience with client-side poll outcomes.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity + react-query actor scaffolding included (provider wiring, useActor/useInternetIdentity hooks).",
+      "reason": "Authentication is explicitly not required for this app, and no requirements mention actor usage or authenticated calls; this adds unrequested complexity.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/FloralLayout.tsx",
+    "frontend/src/components/PollOutcome.tsx",
+    "frontend/src/components/effects/CelebrationEffect.tsx",
+    "frontend/src/components/effects/SadEffect.tsx",
+    "frontend/src/content/birthdayLetter.ts",
+    "frontend/src/content/songContent.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/BirthdayGreetingPage.tsx",
+    "frontend/src/pages/PollPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

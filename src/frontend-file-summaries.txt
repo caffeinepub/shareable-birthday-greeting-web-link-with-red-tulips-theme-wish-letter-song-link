@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining two routes (birthday greeting at \"/\" and poll at \"/poll\") wrapped in FloralLayout.",
+  "frontend/src/components/FloralLayout.tsx": "Shared layout wrapper component that provides the tulips pattern background, outlet for page content, and footer with caffeine.ai attribution.",
+  "frontend/src/pages/BirthdayGreetingPage.tsx": "Birthday greeting page featuring hero section with tulips image, the wish letter card, song section with YouTube link and lyrics, and navigation to poll page.",
+  "frontend/src/pages/PollPage.tsx": "Interactive poll page with \"ARE YOU LIKE THIS\" question, yes/no buttons, outcome display with effects, and reset functionality.",
+  "frontend/src/components/PollOutcome.tsx": "Presentational component that displays celebration message for \"yes\" answer or sympathetic message for \"no\" answer with appropriate icons.",
+  "frontend/src/components/effects/CelebrationEffect.tsx": "Client-side celebration effect component that renders animated falling flower petals (🌸) across the screen for 5 seconds.",
+  "frontend/src/components/effects/SadEffect.tsx": "Client-side sad effect component that renders animated falling raindrops (💧) across the screen for 5 seconds.",
+  "frontend/src/content/birthdayLetter.ts": "Content module exporting the exact birthday wish letter text with stylized Unicode characters as provided by the user.",
+  "frontend/src/content/songContent.ts": "Content module exporting song name, YouTube URL, and the two lyric lines for the song section.",
+  "frontend/src/index.css": "Global styles with OKLCH-based rose/red floral color system for light and dark modes, plus custom animations for celebration petals and sad raindrops.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended rose-themed color palette, custom font families (Inter and Playfair Display serif), and animation utilities.",
+  "frontend/src/hooks/useQueries.ts": "Empty file as application is purely client-side with no backend queries required."
+}

@@ -1,0 +1,232 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T21:48:43.996Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 7,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a shareable, public-facing web experience with two pages: (1) a Birthday Greeting page and (2) a Poll page. The Birthday Greeting page must be accessible via a single URL path and include the red flowers/tulips theme, the provided wish letter text, the YouTube song link, and the provided song lines. The Poll page must be accessible via a separate URL path from the Birthday Greeting page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "frontend/src/pages/PollPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "frontend/src/pages/PollPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Apply a coherent visual theme centered on red tulips/red flowers across both pages, including background/hero imagery and decorative accents. The theme should use a distinct style direction (e.g., romantic floral card aesthetic) and be consistent in color, typography, spacing, and components. Avoid blue/purple as primary colors.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/FloralLayout.tsx",
+          "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "frontend/src/pages/PollPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/FloralLayout.tsx",
+          "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "frontend/src/pages/PollPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "On the Birthday Greeting page, render the provided wish letter exactly as supplied (including its stylized Unicode characters) in a prominent, readable layout (e.g., inside a card/paper panel) while preserving line breaks/paragraph flow.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/birthdayLetter.ts",
+          "frontend/src/pages/BirthdayGreetingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/birthdayLetter.ts",
+          "frontend/src/pages/BirthdayGreetingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "On the Birthday Greeting page, add a song section that includes: (1) a direct outbound link to YouTube for the song name \"toota jo kabhi tara\" (open in a new tab), and (2) the following two quoted lines displayed underneath as text:\n- \"Kisi shayar ki ghazal dream girl..\"\n- \"Kisi jheel ka kanwall dream girl\"",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/songContent.ts",
+          "frontend/src/pages/BirthdayGreetingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/songContent.ts",
+          "frontend/src/pages/BirthdayGreetingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement the Poll page with the question text exactly: \"ARE YOU LIKE THIS\" and a yes/no poll with two clearly labeled options: \"Yes\" and \"No\". After the user selects an option, show an outcome view on the same page: if \"Yes\", show a celebration vibe; if \"No\", show a sad vibe.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/PollPage.tsx",
+          "frontend/src/components/PollOutcome.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/PollPage.tsx",
+          "frontend/src/components/PollOutcome.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Create lightweight, client-side visual effects for the poll outcomes: celebration should feel festive (e.g., confetti/flower petal animation and a celebratory message), and sad should feel subdued (e.g., muted colors, gentle falling rain/teardrop effect, and a sympathetic message). Effects must be performant and not require any backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/effects/CelebrationEffect.tsx",
+          "frontend/src/components/effects/SadEffect.tsx",
+          "frontend/src/pages/PollPage.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/effects/CelebrationEffect.tsx",
+          "frontend/src/components/effects/SadEffect.tsx",
+          "frontend/src/pages/PollPage.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Add the newly generated floral images as static assets under `frontend/public/assets/generated/` and use them in the UI (e.g., background/hero and optional decorative elements). Do not fetch images from the backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/tulips-hero.dim_1920x1080.png",
+          "frontend/public/assets/generated/tulips-pattern.dim_1024x1024.png",
+          "frontend/public/assets/generated/tulip-sticker.dim_256x256.png",
+          "frontend/src/components/FloralLayout.tsx",
+          "frontend/src/pages/BirthdayGreetingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/tulips-hero.dim_1920x1080.png",
+          "frontend/public/assets/generated/tulips-pattern.dim_1024x1024.png",
+          "frontend/public/assets/generated/tulip-sticker.dim_256x256.png",
+          "frontend/src/components/FloralLayout.tsx",
+          "frontend/src/pages/BirthdayGreetingPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/tulip-sticker.dim_256x256.png",
+    "frontend/public/assets/generated/tulips-hero.dim_1920x1080.png",
+    "frontend/public/assets/generated/tulips-pattern.dim_1024x1024.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/FloralLayout.tsx",
+    "frontend/src/components/PollOutcome.tsx",
+    "frontend/src/components/effects/CelebrationEffect.tsx",
+    "frontend/src/components/effects/SadEffect.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/content/birthdayLetter.ts",
+    "frontend/src/content/songContent.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/BirthdayGreetingPage.tsx",
+    "frontend/src/pages/PollPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-shareable-public-facing-web-experience-with-two-pages-1-a-birthday-greeting-page-and-2-a-poll-page-the-birthday-greeting-page-must-be-accessible-via-a-single-url-path-and-include-the-red-flowers-tulips-theme-the-provided-wish-letter-text-the-youtube-song-link-and-the-provided-song-lines-the-poll-page-must-be-accessible-via-a-separate-url-path-from-the-birthday-greeting-page",
+      "featureTitle": "Create a shareable, public-facing web experience with two pages: (1) a Birthday Greeting page and (2) a Poll page. The Birthday Greeting page must be accessible via a single URL path and include the red flowers/tulips theme, the provided wish letter text, the YouTube song link, and the provided song lines. The Poll page must be accessible via a separate URL path from the Birthday Greeting page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/BirthdayGreetingPage.tsx",
+        "frontend/src/pages/PollPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-visual-theme-centered-on-red-tulips-red-flowers-across-both-pages-including-background-hero-imagery-and-decorative-accents-the-theme-should-use-a-distinct-style-direction-e-g-romantic-floral-card-aesthetic-and-be-consistent-in-color-typography-spacing-and-components-avoid-blue-purple-as-primary-colors",
+      "featureTitle": "Apply a coherent visual theme centered on red tulips/red flowers across both pages, including background/hero imagery and decorative accents. The theme should use a distinct style direction (e.g., romantic floral card aesthetic) and be consistent in color, typography, spacing, and components. Avoid blue/purple as primary colors.",
+      "files": [
+        "frontend/src/components/FloralLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/BirthdayGreetingPage.tsx",
+        "frontend/src/pages/PollPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-on-the-birthday-greeting-page-render-the-provided-wish-letter-exactly-as-supplied-including-its-stylized-unicode-characters-in-a-prominent-readable-layout-e-g-inside-a-card-paper-panel-while-preserving-line-breaks-paragraph-flow",
+      "featureTitle": "On the Birthday Greeting page, render the provided wish letter exactly as supplied (including its stylized Unicode characters) in a prominent, readable layout (e.g., inside a card/paper panel) while preserving line breaks/paragraph flow.",
+      "files": [
+        "frontend/src/content/birthdayLetter.ts",
+        "frontend/src/pages/BirthdayGreetingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-on-the-birthday-greeting-page-add-a-song-section-that-includes-1-a-direct-outbound-link-to-youtube-for-the-song-name-toota-jo-kabhi-tara-open-in-a-new-tab-and-2-the-following-two-quoted-lines-displayed-underneath-as-text-kisi-shayar-ki-ghazal-dream-girl-kisi-jheel-ka-kanwall-dream-girl",
+      "featureTitle": "On the Birthday Greeting page, add a song section that includes: (1) a direct outbound link to YouTube for the song name \"toota jo kabhi tara\" (open in a new tab), and (2) the following two quoted lines displayed underneath as text:\n- \"Kisi shayar ki ghazal dream girl..\"\n- \"Kisi jheel ka kanwall dream girl\"",
+      "files": [
+        "frontend/src/content/songContent.ts",
+        "frontend/src/pages/BirthdayGreetingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-poll-page-with-the-question-text-exactly-are-you-like-this-and-a-yes-no-poll-with-two-clearly-labeled-options-yes-and-no-after-the-user-selects-an-option-show-an-outcome-view-on-the-same-page-if-yes-show-a-celebration-vibe-if-no-show-a-sad-vibe",
+      "featureTitle": "Implement the Poll page with the question text exactly: \"ARE YOU LIKE THIS\" and a yes/no poll with two clearly labeled options: \"Yes\" and \"No\". After the user selects an option, show an outcome view on the same page: if \"Yes\", show a celebration vibe; if \"No\", show a sad vibe.",
+      "files": [
+        "frontend/src/components/PollOutcome.tsx",
+        "frontend/src/pages/PollPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-lightweight-client-side-visual-effects-for-the-poll-outcomes-celebration-should-feel-festive-e-g-confetti-flower-petal-animation-and-a-celebratory-message-and-sad-should-feel-subdued-e-g-muted-colors-gentle-falling-rain-teardrop-effect-and-a-sympathetic-message-effects-must-be-performant-and-not-require-any-backend",
+      "featureTitle": "Create lightweight, client-side visual effects for the poll outcomes: celebration should feel festive (e.g., confetti/flower petal animation and a celebratory message), and sad should feel subdued (e.g., muted colors, gentle falling rain/teardrop effect, and a sympathetic message). Effects must be performant and not require any backend.",
+      "files": [
+        "frontend/src/components/effects/CelebrationEffect.tsx",
+        "frontend/src/components/effects/SadEffect.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/PollPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-newly-generated-floral-images-as-static-assets-under-frontend-public-assets-generated-and-use-them-in-the-ui-e-g-background-hero-and-optional-decorative-elements-do-not-fetch-images-from-the-backend",
+      "featureTitle": "Add the newly generated floral images as static assets under `frontend/public/assets/generated/` and use them in the UI (e.g., background/hero and optional decorative elements). Do not fetch images from the backend.",
+      "files": [
+        "frontend/src/components/FloralLayout.tsx",
+        "frontend/src/pages/BirthdayGreetingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Shareable birthday greeting with tulips theme + yes/no poll outcomes",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create exactly two public routes: Birthday Greeting page and Poll page, with in-app navigation and direct URL access.",
+      "acceptanceCriteria": [
+        "There are exactly two navigable pages (distinct routes/paths) in the UI: a Birthday Greeting page and a Poll page.",
+        "The Birthday Greeting page contains the wish letter text block, a song section with a YouTube link, and the two quoted song lines.",
+        "The Poll page contains the question text and a yes/no poll interaction.",
+        "Both pages are reachable by direct navigation (copy/paste URL) and via in-app navigation controls (e.g., buttons/links)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and client-side routing with exactly two routes/paths: Birthday Greeting (\"/\") and Poll (\"/poll\"). Include simple in-app navigation controls between these routes. Use shadcn-ui composed components (e.g., Button/Card) for consistent navigation UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "operation": "create",
+          "description": "Create the Birthday Greeting page view containing the themed hero section, wish letter block, and song section; include a navigation control to the Poll page. Compose layout using shadcn-ui components (e.g., Card for panels, Button for navigation); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PollPage.tsx",
+          "operation": "create",
+          "description": "Create the Poll page view with the question and yes/no interaction plus outcome area; include a navigation control back to the Birthday Greeting page. Compose layout using shadcn-ui components (e.g., Button/Card); verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a consistent red tulips/red flowers romantic card theme across both pages (imagery, colors, typography, spacing) without blue/purple as primary colors.",
+      "acceptanceCriteria": [
+        "Both pages clearly reflect a red tulips/red flowers aesthetic via imagery and UI styling.",
+        "Primary UI colors are reds/rose tones and neutrals; blue/purple are not used as primary theme colors.",
+        "Typography and spacing are consistent across pages (headings, body text, buttons, cards)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and theme tokens (CSS variables/Tailwind base layer) to establish a rose/red floral palette, consistent typography, and shared spacing rules used across both pages. Ensure blue/purple are not primary theme colors."
+        },
+        {
+          "path": "frontend/src/components/FloralLayout.tsx",
+          "operation": "create",
+          "description": "Create a reusable layout wrapper that applies the tulips theme consistently (background treatment, max-width container, shared header/footer spacing). Use this wrapper from both pages to enforce consistency. Compose any UI using shadcn-ui primitives where helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the Birthday Greeting page content in the shared FloralLayout and apply themed accents (e.g., rose-toned overlays, decorative sticker placement) consistent with the global styles. Verify the component's usage instructions before implementing (for any shadcn-ui components used)."
+        },
+        {
+          "path": "frontend/src/pages/PollPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the Poll page content in the shared FloralLayout and apply the same theme rules (colors/typography/spacing) while allowing outcome-state styling variations (celebration vs sad). Verify the component's usage instructions before implementing (for any shadcn-ui components used)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Render the provided wish letter exactly as supplied on the Birthday Greeting page, preserving line breaks and ensuring readability on mobile/desktop.",
+      "acceptanceCriteria": [
+        "The wish letter appears on the Birthday Greeting page exactly as provided by the user (no wording changes).",
+        "The wish letter is readable on mobile and desktop (no overflow/cut-off; wraps appropriately)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/birthdayLetter.ts",
+          "operation": "create",
+          "description": "Add a dedicated content file exporting the wish letter as an exact, immutable string (including stylized Unicode) to avoid accidental edits and to preserve line breaks."
+        },
+        {
+          "path": "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "operation": "modify",
+          "description": "Render the wish letter from the dedicated content file in a prominent panel that preserves line breaks (e.g., pre-wrap) and wraps safely on small screens. Use a shadcn-ui Card (or equivalent composed UI) for the letter container; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a song section on the Birthday Greeting page with a YouTube link labeled \"toota jo kabhi tara\" (new tab) and two exact quoted lyric lines underneath.",
+      "acceptanceCriteria": [
+        "A clickable link labeled with the song name \"toota jo kabhi tara\" is present and navigates to YouTube in a new tab.",
+        "The two provided lyric lines are rendered exactly as given and appear directly below the link."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/songContent.ts",
+          "operation": "create",
+          "description": "Create a content module exporting the song name label, the YouTube URL, and the two lyric lines exactly as provided to prevent copy mistakes."
+        },
+        {
+          "path": "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "operation": "modify",
+          "description": "Implement the song section: outbound anchor using the exported YouTube URL and label \"toota jo kabhi tara\" opening in a new tab, followed by the two lyric lines rendered exactly underneath. Use shadcn-ui typography-friendly composition (e.g., Card/Separator) if desired; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement Poll page question \"ARE YOU LIKE THIS\" with a Yes/No choice and an on-page outcome view that changes based on selection.",
+      "acceptanceCriteria": [
+        "The Poll page displays the question text \"ARE YOU LIKE THIS\".",
+        "The user can choose exactly one of two options: Yes or No.",
+        "After choosing Yes, the page transitions to a celebration-themed outcome view.",
+        "After choosing No, the page transitions to a sad-themed outcome view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PollPage.tsx",
+          "operation": "modify",
+          "description": "Add the exact question text \"ARE YOU LIKE THIS\" and two clearly labeled options (\"Yes\" and \"No\") that allow selecting exactly one. After selection, replace/augment the UI with an outcome view on the same page (celebration for Yes, sad for No). Compose controls using shadcn-ui Buttons (and optional Toggle/Radio composition if available) without modifying components under frontend/src/components/ui; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PollOutcome.tsx",
+          "operation": "create",
+          "description": "Create a small presentational component that receives the selected answer and renders the correct on-page outcome view content (celebratory vs sad copy + styling hooks). Compose using shadcn-ui Card/Badge/Button if helpful; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add performant client-side visual effects for poll outcomes (festive for Yes, subdued for No) with a reset control (e.g., Try again) and no backend dependency.",
+      "acceptanceCriteria": [
+        "Selecting Yes triggers a clearly festive visual effect and message.",
+        "Selecting No triggers a clearly sad/subdued visual effect and message.",
+        "Animations do not block navigation and can be reset (e.g., via a \"Try again\" button)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/effects/CelebrationEffect.tsx",
+          "operation": "create",
+          "description": "Create a lightweight, performant celebration effect component (e.g., confetti/flower petal animation using CSS keyframes and a small number of DOM elements) that can be started/stopped based on props. Keep it client-only."
+        },
+        {
+          "path": "frontend/src/components/effects/SadEffect.tsx",
+          "operation": "create",
+          "description": "Create a lightweight, performant sad effect component (e.g., gentle rain/teardrop falling animation using CSS keyframes) that can be started/stopped based on props. Keep it client-only."
+        },
+        {
+          "path": "frontend/src/pages/PollPage.tsx",
+          "operation": "modify",
+          "description": "Wire outcome selection to trigger CelebrationEffect for Yes and SadEffect for No. Add a \"Try again\" control that clears the selection and resets any running animations. Use a shadcn-ui Button for the reset control; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add any required shared keyframes/utility classes for the celebration and sad effects (ensuring performance and avoiding layout thrashing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add the generated floral images as static assets under frontend/public/assets/generated/ and reference them directly in the UI (no backend image fetching).",
+      "acceptanceCriteria": [
+        "All generated images are stored in `frontend/public/assets/generated/` and referenced directly by the frontend.",
+        "The Birthday Greeting page uses at least one generated image prominently (background or hero).",
+        "No backend endpoints are used for image delivery."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/tulips-hero.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated asset file at the exact required path for use as a prominent hero/background image."
+        },
+        {
+          "path": "frontend/public/assets/generated/tulips-pattern.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated asset file at the exact required path for use as a subtle repeating background/pattern."
+        },
+        {
+          "path": "frontend/public/assets/generated/tulip-sticker.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated asset file at the exact required path for use as a decorative sticker/accent."
+        },
+        {
+          "path": "frontend/src/components/FloralLayout.tsx",
+          "operation": "modify",
+          "description": "Reference the static assets directly from frontend/public/assets/generated/tulips-pattern.dim_1024x1024.png to provide a subtle themed background across pages. Verify the component's usage instructions before implementing (for any shadcn-ui components used)."
+        },
+        {
+          "path": "frontend/src/pages/BirthdayGreetingPage.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/tulips-hero.dim_1920x1080.png prominently (hero/background) and optionally place frontend/public/assets/generated/tulip-sticker.dim_256x256.png as a decorative accent. Verify the component's usage instructions before implementing (for any shadcn-ui components used)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        --background: 0.99 0.01 15;
+        --foreground: 0.15 0.02 15;
+        --card: 1 0 0;
+        --card-foreground: 0.15 0.02 15;
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0.02 15;
+        --primary: 0.55 0.18 15;
+        --primary-foreground: 0.99 0.01 15;
+        --secondary: 0.96 0.02 15;
+        --secondary-foreground: 0.25 0.03 15;
+        --muted: 0.96 0.02 15;
+        --muted-foreground: 0.50 0.02 15;
+        --accent: 0.94 0.03 15;
+        --accent-foreground: 0.25 0.03 15;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.99 0.01 15;
+        --border: 0.90 0.02 15;
+        --input: 0.90 0.02 15;
+        --ring: 0.55 0.18 15;
+        --chart-1: 0.60 0.20 15;
+        --chart-2: 0.65 0.15 30;
+        --chart-3: 0.70 0.12 45;
+        --chart-4: 0.55 0.22 5;
+        --chart-5: 0.50 0.18 350;
+        --sidebar: 0.99 0.01 15;
+        --sidebar-foreground: 0.15 0.02 15;
+        --sidebar-primary: 0.55 0.18 15;
+        --sidebar-primary-foreground: 0.99 0.01 15;
+        --sidebar-accent: 0.96 0.02 15;
+        --sidebar-accent-foreground: 0.25 0.03 15;
+        --sidebar-border: 0.90 0.02 15;
+        --sidebar-ring: 0.55 0.18 15;
+    }
+
+    .dark {
+        --background: 0.12 0.02 15;
+        --foreground: 0.96 0.01 15;
+        --card: 0.16 0.02 15;
+        --card-foreground: 0.96 0.01 15;
+        --popover: 0.18 0.02 15;
+        --popover-foreground: 0.96 0.01 15;
+        --primary: 0.75 0.15 15;
+        --primary-foreground: 0.15 0.02 15;
+        --secondary: 0.22 0.03 15;
+        --secondary-foreground: 0.96 0.01 15;
+        --muted: 0.22 0.03 15;
+        --muted-foreground: 0.60 0.02 15;
+        --accent: 0.28 0.04 15;
+        --accent-foreground: 0.96 0.01 15;
+        --destructive: 0.65 0.20 25;
+        --destructive-foreground: 0.96 0.01 15;
+        --border: 0.25 0.03 15;
+        --input: 0.25 0.03 15;
+        --ring: 0.65 0.15 15;
+        --chart-1: 0.65 0.18 15;
+        --chart-2: 0.70 0.14 30;
+        --chart-3: 0.75 0.10 45;
+        --chart-4: 0.60 0.20 5;
+        --chart-5: 0.55 0.16 350;
+        --sidebar: 0.16 0.02 15;
+        --sidebar-foreground: 0.96 0.01 15;
+        --sidebar-primary: 0.75 0.15 15;
+        --sidebar-primary-foreground: 0.96 0.01 15;
+        --sidebar-accent: 0.22 0.03 15;
+        --sidebar-accent-foreground: 0.96 0.01 15;
+        --sidebar-border: 0.25 0.03 15;
+        --sidebar-ring: 0.65 0.15 15;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    /* Celebration petal animation */
+    .petal {
+        font-size: 2rem;
+        animation: fall linear forwards;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-10vh) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(110vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    /* Sad raindrop animation */
+    .raindrop {
+        font-size: 1.5rem;
+        animation: rain linear forwards;
+        opacity: 0.7;
+    }
+
+    @keyframes rain {
+        0% {
+            transform: translateY(-10vh);
+            opacity: 0.7;
+        }
+        100% {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+}

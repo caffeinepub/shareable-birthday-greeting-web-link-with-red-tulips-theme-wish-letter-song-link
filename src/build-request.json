@@ -1,0 +1,165 @@
+{
+  "kind": "build_request",
+  "title": "Shareable birthday greeting web link with red tulips theme, wish letter, song link, and yes/no poll outcome page",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a shareable, public-facing web experience with two pages: (1) a Birthday Greeting page and (2) a Poll page. The Birthday Greeting page must be accessible via a single URL path and include the red flowers/tulips theme, the provided wish letter text, the YouTube song link, and the provided song lines. The Poll page must be accessible via a separate URL path from the Birthday Greeting page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an Web link that wishes birthday",
+          "Theme of the Web link is red flowers or tulips",
+          "After that on another page ask the user \"ARE YOU LIKE THIS\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "There are exactly two navigable pages (distinct routes/paths) in the UI: a Birthday Greeting page and a Poll page.",
+        "The Birthday Greeting page contains the wish letter text block, a song section with a YouTube link, and the two quoted song lines.",
+        "The Poll page contains the question text and a yes/no poll interaction.",
+        "Both pages are reachable by direct navigation (copy/paste URL) and via in-app navigation controls (e.g., buttons/links)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Apply a coherent visual theme centered on red tulips/red flowers across both pages, including background/hero imagery and decorative accents. The theme should use a distinct style direction (e.g., romantic floral card aesthetic) and be consistent in color, typography, spacing, and components. Avoid blue/purple as primary colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Theme of the Web link is red flowers or tulips"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Both pages clearly reflect a red tulips/red flowers aesthetic via imagery and UI styling.",
+        "Primary UI colors are reds/rose tones and neutrals; blue/purple are not used as primary theme colors.",
+        "Typography and spacing are consistent across pages (headings, body text, buttons, cards)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "On the Birthday Greeting page, render the provided wish letter exactly as supplied (including its stylized Unicode characters) in a prominent, readable layout (e.g., inside a card/paper panel) while preserving line breaks/paragraph flow.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "After that  write this wish letter \"𝕳𝖆𝖕𝖕𝖎𝖊𝖘𝖙 𝕭𝖎𝖗𝖙𝖍𝖉𝖆𝖞 ... 𝖆𝖘\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "The wish letter appears on the Birthday Greeting page exactly as provided by the user (no wording changes).",
+        "The wish letter is readable on mobile and desktop (no overflow/cut-off; wraps appropriately)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "On the Birthday Greeting page, add a song section that includes: (1) a direct outbound link to YouTube for the song name \"toota jo kabhi tara\" (open in a new tab), and (2) the following two quoted lines displayed underneath as text:\n- \"Kisi shayar ki ghazal dream girl..\"\n- \"Kisi jheel ka kanwall dream girl\"",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "After that add an song that directly link with YouTube name of the song are\" toota jo kabhi tara\"",
+          "After that add some lines off song \"Kisi shayar ki ghazal dream girl..\" \"Kisi jheel ka kanwall dream girl\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "A clickable link labeled with the song name \"toota jo kabhi tara\" is present and navigates to YouTube in a new tab.",
+        "The two provided lyric lines are rendered exactly as given and appear directly below the link."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement the Poll page with the question text exactly: \"ARE YOU LIKE THIS\" and a yes/no poll with two clearly labeled options: \"Yes\" and \"No\". After the user selects an option, show an outcome view on the same page: if \"Yes\", show a celebration vibe; if \"No\", show a sad vibe.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "After that on another page ask the user \"ARE YOU LIKE THIS \"",
+          "made an pool of yes or no if she says yes than made an celebration if she say no so made an sad vibes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Poll page displays the question text \"ARE YOU LIKE THIS\".",
+        "The user can choose exactly one of two options: Yes or No.",
+        "After choosing Yes, the page transitions to a celebration-themed outcome view.",
+        "After choosing No, the page transitions to a sad-themed outcome view."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create lightweight, client-side visual effects for the poll outcomes: celebration should feel festive (e.g., confetti/flower petal animation and a celebratory message), and sad should feel subdued (e.g., muted colors, gentle falling rain/teardrop effect, and a sympathetic message). Effects must be performant and not require any backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "if she says yes than made an celebration if she say no so made an sad vibes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Selecting Yes triggers a clearly festive visual effect and message.",
+        "Selecting No triggers a clearly sad/subdued visual effect and message.",
+        "Animations do not block navigation and can be reset (e.g., via a \"Try again\" button)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add the newly generated floral images as static assets under `frontend/public/assets/generated/` and use them in the UI (e.g., background/hero and optional decorative elements). Do not fetch images from the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Theme of the Web link is red flowers or tulips"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All generated images are stored in `frontend/public/assets/generated/` and referenced directly by the frontend.",
+        "The Birthday Greeting page uses at least one generated image prominently (background or hero).",
+        "No backend endpoints are used for image delivery."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files under `frontend/src/components/ui` must not be modified; compose them instead if used.",
+    "Frontend immutable hook/entry files must not be edited: `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useInternetIdentity.tsx`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`.",
+    "Do not introduce any third-party authentication beyond Internet Identity (not required for this app)."
+  ],
+  "nonGoals": [
+    "User accounts, login, or saving poll results to the backend.",
+    "Any external database or third-party API integrations beyond linking out to YouTube.",
+    "Real-time features (websockets/chat) or push notifications."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Red tulips floral hero/background illustration, romantic card style, soft bokeh, high-resolution (tulips-hero.dim_1920x1080.png)",
+      "Seamless red tulips pattern tile for subtle page background (tulips-pattern.dim_1024x1024.png)",
+      "Small red tulip icon/sticker, clean cutout on transparent background (tulip-sticker.dim_256x256.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

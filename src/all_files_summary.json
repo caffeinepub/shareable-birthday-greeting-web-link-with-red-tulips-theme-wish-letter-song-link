@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no backend logic.",
+  "feature_evidence.json": "Feature evidence metadata mapping features to related frontend files and components.",
+  "frontend-file-summaries.txt": "Human‑written summaries of all frontend files for reference.",
+  "frontend/index.css": "Tailwind base setup plus CSS variables defining the red‑tulip themed color system for light/dark modes.",
+  "frontend/index.html": "Root HTML template mounting the React app and loading main.tsx.",
+  "frontend/src/App.tsx": "Sets up TanStack Router with root layout and routes for birthday and poll pages.",
+  "frontend/src/components/effects/CelebrationEffect.tsx": "Generates falling petal animation for positive poll outcome.",
+  "frontend/src/components/effects/SadEffect.tsx": "Generates falling raindrop animation for negative poll outcome.",
+  "frontend/src/components/FloralLayout.tsx": "Layout component with repeating tulip background, content outlet, and footer.",
+  "frontend/src/components/PollOutcome.tsx": "Renders yes/no poll result with themed icons and messages.",
+  "frontend/src/content/birthdayLetter.ts": "Exports the stylized Unicode birthday letter text.",
+  "frontend/src/content/songContent.ts": "Exports song name, YouTube search URL, and two lyric lines.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches an authenticated or anonymous backend actor based on Internet Identity state.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity auth context with login, logout, and identity loading handling.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder since no backend queries are used.",
+  "frontend/src/index.css": "Sets Tailwind layers, defines extensive OKLCH theme variables for light/dark modes, and adds petal/raindrop animation utilities.",
+  "frontend/src/main.tsx": "Bootstraps the React app, wrapping it with React Query and an Internet Identity provider.",
+  "frontend/src/pages/BirthdayGreetingPage.tsx": "Renders the birthday greeting page with a tulip-themed hero, the provided letter, and a song section linking to YouTube.",
+  "frontend/src/pages/PollPage.tsx": "Implements a yes/no poll with animated celebration or sad effects and a reset option.",
+  "frontend/tailwind.config.js": "Configures Tailwind with OKLCH color tokens, custom themes, animations, and typography/container plugins.",
+  "project_state.json": "Stores project metadata, requirements, theme notes, and image specifications for the birthday greeting app."
+}
